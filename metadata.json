@@ -1,0 +1,8 @@
+{
+  "name": "梅山龙宫·寻龙纪",
+  "description": "面向湖南省娄底市新化县梅山龙宫景区的智慧文旅互动探索H5游戏：融合古梅山历史、喀斯特地质科普、地下河探索、奇观图卡与梅山非遗文化，配备AI龙灵知识助手与探索档案海报。",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

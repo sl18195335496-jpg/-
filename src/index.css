@@ -1,0 +1,234 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Noto Serif SC', 'Songti SC', 'STSong', Georgia, serif;
+    --font-sans: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Home: Cinematic Film-Poster Cavern Dark */
+.bg-palace-home {
+  background-color: #06131A;
+}
+
+/* Chapter Map: Antique Xuan Paper Scroll */
+.bg-scroll-map {
+  background-color: #EFE5D3;
+  background-image:
+    radial-gradient(ellipse 95% 60% at 50% 0%, rgba(168, 134, 84, 0.14) 0%, transparent 65%),
+    linear-gradient(180deg, #F3EBDC 0%, #ECE1CE 55%, #E7DAC4 100%);
+}
+
+/* Chapter 1 History: Museum Exhibition Matte Paper */
+.bg-xuan-paper {
+  background-color: #F6F1E8;
+}
+
+/* Chapter 1 Legend: Eastern Ink-Mist Azure Fantasy */
+.bg-azure-legend {
+  background-color: #0C2026;
+  background-image:
+    radial-gradient(ellipse 85% 55% at 50% 5%, rgba(72, 136, 146, 0.24) 0%, transparent 65%),
+    linear-gradient(180deg, #0E252C 0%, #0A1B21 100%);
+}
+
+/* Chapter 1 Stage 4 & Clear Card: Museum Archival Exhibition */
+.bg-museum-archive {
+  background-color: #F5F0E6;
+}
+
+/* Chapter 2 Geology: Natural Science Limestone Drafting Paper */
+.bg-karst-stone {
+  background-color: #ECEAE4;
+  background-image:
+    linear-gradient(rgba(30, 44, 48, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(30, 44, 48, 0.035) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+/* Chapter 3 Underground River: Abyssal Documentary Monograph */
+.bg-river-depths {
+  background-color: #06121F;
+}
+
+/* Chapter 4 Stone Wonders: Quiet Dark Gallery */
+.bg-stone-museum {
+  background-color: #111012;
+}
+
+/* Chapter 5 Meishan Culture: Ochre & Antique Bronze Heritage */
+.bg-meishan-ochre {
+  background-color: #211310;
+  background-image:
+    radial-gradient(circle at 88% 12%, rgba(197, 147, 72, 0.10) 0%, transparent 45%),
+    linear-gradient(180deg, #241511 0%, #1C100D 100%);
+}
+
+/* Digital Collectible Showcase Obsidian Pedestal */
+.bg-archive-ink {
+  background-color: #0D0C0B;
+}
+
+/* Subtle editorial motion */
+@keyframes chapterReveal {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes mapUnfold {
+  0% {
+    opacity: 0;
+    filter: blur(6px) sepia(0.45);
+    transform: scale(1.025);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0px) sepia(0);
+    transform: scale(1);
+  }
+}
+
+@keyframes correctPop {
+  0% {
+    transform: scale(0.98);
+    opacity: 0.9;
+  }
+  60% {
+    transform: scale(1.01);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes sealPress {
+  0% {
+    opacity: 0;
+    transform: scale(1.22) rotate(-7deg);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(0.97) rotate(-2deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(-3deg);
+  }
+}
+
+@keyframes scanSweep {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(280%);
+  }
+}
+
+@keyframes waterDrip {
+  0% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+  20% {
+    opacity: 0.9;
+  }
+  90% {
+    opacity: 0.75;
+    transform: translateY(68px);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(72px);
+  }
+}
+
+.animate-chapter {
+  animation: chapterReveal 340ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-map-unfold {
+  animation: mapUnfold 1000ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-correct-pop {
+  animation: correctPop 280ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-seal {
+  animation: sealPress 380ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-scan-sweep {
+  animation: scanSweep 2.6s linear infinite;
+}
+
+.animate-drip {
+  animation: waterDrip 1.8s ease-in infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-chapter,
+  .animate-map-unfold,
+  .animate-correct-pop,
+  .animate-seal,
+  .animate-scan-sweep,
+  .animate-drip {
+    animation: none !important;
+  }
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(155, 130, 92, 0.32);
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(155, 130, 92, 0.5);
+}
